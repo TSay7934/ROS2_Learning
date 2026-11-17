@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<robot name="fish_robot">
+	<!--Body Part-->
+	<link name="base_link">
+        <!--Part Appearence Description-->
+        <visual>
+            <!--Trans & Rotate-->
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <!--Geometry Shape-->
+            <geometry>
+                <!--0.10m, 0.12m-->
+                <cylinder length="0.12" radius="0.10" />
+            </geometry>
+            <!--Material-->
+            <material name="white">
+                <color rgba="1.0 1.0 1.0 0.5" />
+            </material>
+        </visual>
+    </link>
+
+    <!--IMU-->
+    <link name="imu_link">
+        <!--Part Appearence Description-->
+        <visual>
+            <!--Trans & Rotate-->
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <!--Geometry Shape-->
+            <geometry>
+                <!--0.10m, 0.12m-->
+                <box size="0.02 0.02 0.02" />
+            </geometry>
+        </visual>
+        <!--Material-->
+        <material name="black">
+            <color rgba="0 0 0 0.5" />
+        </material>
+    </link>
+
+    <!--Joint-->
+    <joint name="imu_joint" type="fixed">
+        <!--Parent Link-->
+        <parent link="base_link" />
+        <!--Child Link-->
+        <child link="imu_link" />
+        <!--P&C Trans&Rotate-->
+        <origin xyz="0 0 0.03" rpy="0 0 0" /> 
+    </joint>
+
+</robot>
